@@ -1,17 +1,16 @@
 import { useState, useEffect } from 'react';
 import { CV } from './CV';
-import { InlineToggle, DataModule } from './Resume';
+import type { DataModule } from './Resume';
 
 // --- Components ---
 
 
 
 interface EditorialResumeProps {
-  onToggle: () => void;
   data: DataModule;
 }
 
-export const EditorialResume = ({ onToggle, data }: EditorialResumeProps) => {
+export const EditorialResume = ({ data }: EditorialResumeProps) => {
   const content = data.ZERO_FINANCE_CONTENT.dollars;
   const ui = data.UI_LABELS;
   const [activeProject, setActiveProject] = useState(content.features.items[0]);
@@ -130,7 +129,7 @@ export const EditorialResume = ({ onToggle, data }: EditorialResumeProps) => {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
               <div className="md:col-span-7 flex flex-col justify-between">
                 <h2 className="serif-body text-3xl md:text-4xl leading-tight mb-8">
-                  Building for people who<br/>bank in <InlineToggle isTechnical={false} onToggle={onToggle} />.
+                  Building for people who<br/>bank in dollars.
                 </h2>
                 <div className="max-w-md space-y-6">
                   <p className="type-mono text-xs leading-relaxed text-gray-800">

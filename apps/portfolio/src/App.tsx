@@ -1,8 +1,12 @@
 import { useEffect } from 'react'
 import posthog from 'posthog-js'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Resume from './Resume'
-import * as data from './data-raw'
+
+function LegacyPortraitLink() {
+  const { search, hash } = useLocation()
+  return <Navigate replace to={{ pathname: '/', search, hash }} />
+}
 
 function PostHogPageView() {
   const location = useLocation()
@@ -40,8 +44,8 @@ function App() {
       <PostHogPageView />
       <ScrollToHash />
       <Routes>
-        <Route path="/" element={<Resume data={data} />} />
-        <Route path="/3d" element={<Resume data={data} />} />
+        <Route path="/" element={<Resume />} />
+        <Route path="/3d" element={<LegacyPortraitLink />} />
       </Routes>
     </BrowserRouter>
   )

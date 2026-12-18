@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { DataModule } from './Resume';
+import { BENJAMIN_PROFILE as profile, TECHNICAL_WORK as projects } from './data-raw';
 import { Portrait } from './Portrait';
 import { Blueprint } from './Blueprint';
 import './technical.css';
@@ -39,8 +39,7 @@ function Orbit() {
 const writing = 'https://blog.benjaminshafii.com';
 const github = 'https://github.com/benjaminshafii';
 
-export function TechnicalResume({ data, onToggle }: { data: DataModule; onToggle: () => void }) {
-  const { BENJAMIN_PROFILE: profile, TECHNICAL_WORK: projects } = data;
+export function TechnicalResume() {
   const mail = `mailto:${profile.email}`;
   return (
     <main className="bs" id="profile">
@@ -51,12 +50,6 @@ export function TechnicalResume({ data, onToggle }: { data: DataModule; onToggle
             <a href="#work">Work</a>
             <a href={writing}>Writing <Arrow /></a>
             <a href="#contact">Contact</a>
-            <button onClick={onToggle} aria-label="Switch to 2D view" title="Switch to 2D view">
-              <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" aria-hidden="true">
-                <path d="M2 2h14v14H2zM2 6h14M6 6v10" strokeWidth="1.3" />
-              </svg>
-              2D
-            </button>
           </nav>
         </header>
         <div className="bs-intro">

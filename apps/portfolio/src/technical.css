@@ -47,7 +47,7 @@
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse 50% 60% at var(--center) 48%, #000, transparent);
 }
-.bs-header, .bs-identity, .bs-header nav, .bs-header a, .bs-header button,
+.bs-header, .bs-identity, .bs-header nav, .bs-header a,
 .bs-clock, .bs-label, .bs-links, .bs-links a, .bs-next, .bs-hint, .bs-controls,
 .bs-controls button, .bs-section-head, .bs-footer-row, .bs-footer-row a, .bs-footer h2 a {
   display: flex;
@@ -64,15 +64,6 @@
 .bs-header nav { gap: clamp(24px, 3.1vw, 60px); font-size: 14px; font-weight: 520; }
 .bs-header a { gap: 6px; min-height: 42px; }
 .bs-header a svg, .bs-links svg { width: 12px; height: 12px; }
-.bs-header button {
-  font: 500 13px var(--mono);
-  gap: 8px;
-  min-height: 36px;
-  border: 1px solid #ffffff4a;
-  border-radius: 30px;
-  padding: 0 15px;
-}
-.bs-header button:hover { border-color: currentColor; }
 .bs-identity { gap: 25px; }
 .bs-identity > svg { margin-left: -4px; }
 .bs-clock, .bs-label, .bs-next, .bs-hint, .bs-section-head span, .bs-year, .bs-role {
@@ -240,8 +231,6 @@
   .bs-clock { display: none; }
   .bs-identity > svg { width: 40px; }
   .bs-header nav { font-size: 13px; gap: clamp(16px, 4.7vw, 36px); }
-  .bs-header button { min-height: 32px; font-size: 11px; padding: 0 10px; gap: 6px; }
-  .bs-header button svg { width: 14px; }
   .bs-intro { margin-top: clamp(30px, 4svh, 70px); }
   .bs-label { font-size: 10px; }
   .bs-label span { width: 6px; height: 6px; }
@@ -271,7 +260,6 @@
 }
 @media (max-width: 375px) {
   .bs-header nav { gap: 14px; font-size: 12px; }
-  .bs-header button svg { display: none; }
   .bs-controls button { padding-inline: 7px; }
   .bs-controls button:last-child { width: 32px; }
 }

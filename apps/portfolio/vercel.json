@@ -3,8 +3,8 @@
   "installCommand": "cd ../.. && pnpm install",
   "buildCommand": "cd ../.. && pnpm run build:portfolio",
   "outputDirectory": "dist",
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/index.html" }
+  "redirects": [
+    { "source": "/3d", "destination": "/", "permanent": true },
+    { "source": "/3d/", "destination": "/", "permanent": true }
   ]
 }
