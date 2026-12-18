@@ -93,7 +93,7 @@ export const TECHNICAL_WORK = [
   {
     id: 'openwork', title: 'OpenWork', year: 'Now', role: 'Founder & CEO',
     url: 'https://openworklabs.com',
-    description: 'We’re building an open-source desktop app for AI agents. Give one a folder of invoices and it’ll hand you back a spreadsheet.',
+    description: 'The open-source alternative to Claude Cowork.',
   },
   {
     id: '0finance', title: '0.finance', year: '2025', role: 'Founder',
