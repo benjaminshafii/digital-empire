@@ -4,30 +4,15 @@ Open sourcing my personal website. A few fun things packed into it:
 
 ## Features
 
-### Wireframe → Splat Transition
-The hero section shows a wireframe mesh that can transform into a 3D Gaussian Splat with a "magic reveal" shader effect. Click the `[ LOAD 2026 ]` button to see it.
+### 3D portrait
+Open `/3d` or click “dollars” on the editorial page. Drag the portrait to rotate it, click to scatter the particles, or switch between Particles, Wireframe and Color. With the canvas focused, use the arrow keys, Space and Home. Reduced motion disables the idle rotation and scatter.
 
-**How it works:**
-1. GLB wireframe model rendered with Three.js `EdgesGeometry` (tri-color segments)
-2. Gaussian Splat loaded via [@sparkjsdev/spark](https://github.com/sparkjsdev/spark) `SplatMesh`
-3. Custom `objectModifier` shader animates the reveal (radial sweep, noise displacement, glow)
-4. Wireframe fades out as splat reveals
+`src/portraitScene.ts` loads Three.js on demand. `public/portrait.bin` contains 235,000 surface samples from `textured_mesh_glb 4.glb`, with extra detail around the face. Each 12-byte record stores XYZ (little-endian signed 16-bit, divided by 12500), a signed normalized 8-bit normal and 8-bit RGB. Wireframe uses `ben_wireframe_lowpoly.glb`. `portrait.webp` is the initial frame and fallback if WebGL is unavailable.
+
+Edit `TECHNICAL_WORK` in `src/data-raw.ts` for 3D projects and `src/TechnicalResume.tsx` for the introduction.
 
 ### Wallet Detection Mode Switch
-Detects `window.ethereum` (MetaMask, etc.) on load and auto-switches to "Technical Mode" - a CAD/terminal aesthetic with neon colors, CRT effects, and monospace everything. Users without wallets see a cleaner editorial layout.
-
-```tsx
-if (typeof window !== 'undefined' && (window as any).ethereum) {
-  setIsTechnical(true);
-}
-```
-
-### Post-Processing Effects
-Custom shader effects in `src/effects/`:
-- **GlitchEffect** - Randomized horizontal slice displacement
-- **HologramEffect** - Animated scanlines, edge glow, flicker
-- **DitheringOverlayEffect** - Film grain and dither patterns
-- Plus standard bloom, chromatic aberration, noise via `@react-three/postprocessing`
+The root page defaults to the 3D view when `window.ethereum` is present. The 2D control opens `/?view=2d` to select the editorial version explicitly.
 
 ## Tools
 
@@ -49,9 +34,7 @@ The `.ply` splat file is pre-cropped and compressed (2.1MB vs 27MB original). To
 ## Tech Stack
 
 - React + Vite
-- React Three Fiber
-- @sparkjsdev/spark (Gaussian Splats)
-- @react-three/postprocessing
+- Three.js and GLSL
 - Tailwind CSS
 
 ## Development
@@ -60,4 +43,4 @@ The `.ply` splat file is pre-cropped and compressed (2.1MB vs 27MB original). To
 pnpm --filter @digital-empire/portfolio dev
 ```
 
-Press `Ctrl+Shift+D` in the app to open debug controls for aligning wireframe/splat transforms.
+Open the printed development URL with `/3d` appended.

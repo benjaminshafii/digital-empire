@@ -41,6 +41,7 @@ function App() {
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<Resume data={data} />} />
+        <Route path="/3d" element={<Resume data={data} />} />
       </Routes>
     </BrowserRouter>
   )

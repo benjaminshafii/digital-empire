@@ -87,80 +87,35 @@ export const ZERO_FINANCE_CONTENT = {
       cta: "Say Hi →",
     },
   },
-  crypto: {
-    hero: {
-      badge: "PROTOCOL::ARCHITECT",
-      headline: {
-        prefix: "Building",
-        highlight: "0.finance",
-        suffix: "A Savings Account To Help Businesses Save More",
-      },
-      description:
-        "I've been working in crypto since 2018. Started as a developer, then moved into product and now I'm a founder. I'm currently building 0.finance, an insured savings account for businesses.",
-      sub: "Solidity • TypeScript • React • Node.js • Python • PostgreSQL",
-      cta: {
-        primary: "View Code →",
-        secondary: "Github",
-      },
-    },
-    features: {
-      title: "TECHNICAL::DEEP_DIVE",
-      subtitle: "Implementation Details",
-      items: [
-        {
-          title: "0.FINANCE::ARCH",
-          url: "https://0.finance",
-          headline: "INSURED_SAVINGS_ACCOUNT",
-          desc: "Building 0.finance, an insured savings account for businesses. We believe the world will run on DeFi and are building infrastructure to get businesses safely on it—starting with an insured savings account that helps businesses earn 8% on their savings. Next up: providing this as a service for up-and-coming neobanks.",
-        },
-        {
-          title: "GNOSIS_PAY::DASHBOARD",
-          url: "https://gnosispay.com",
-          headline: "STABLECOIN_DEBIT_CARD",
-          desc: "The Gnosis Pay team set out to build the first stablecoin-backed debit card—and it did. I was hired as an early engineer to help ship the web app components. Worked closely with what is now my co-founder at 0.finance.",
-        },
-        {
-          title: "REQUEST::LEADERSHIP",
-          url: "https://request.network",
-          headline: "FIRST_CRYPTO_GIG_TO_TEAM_LEAD",
-          desc: "Request was my first dip into crypto. Joined as an engineer, ended up managing a team of 7 across disciplines and building the Request Finance API that now processes close to $1B in transaction volume.",
-        },
-        {
-          title: "NOTE_COMPANION::AI",
-          url: "https://www.notecompanion.ai/",
-          headline: "BUILT_AND_EXITED_2024-2025",
-          desc: "Built and exited Note Companion (2024–2025). A plugin for popular personal knowledge management app Obsidian with ~700 GitHub stars that organized millions of documents. The premise was simple: let AI organize your Obsidian vault.",
-        },
-      ],
-    },
-    howItWorks: {
-      title: "Engineering Principles",
-      subtitle: "Secure → Efficient → Composable",
-      steps: [
-        {
-          id: "1",
-          title: "Security First",
-          desc: "Safety is not an afterthought. I implement rigorous testing, audit readiness, and defensive coding practices in every smart contract.",
-        },
-        {
-          id: "2",
-          title: "Gas Optimization",
-          desc: "Efficiency matters. I optimize contract logic for gas consumption and frontend performance for load times.",
-        },
-        {
-          id: "3",
-          title: "Composability",
-          desc: "I build systems that play well with others. Standard-compliant tokens, clean APIs, and modular architectures are my default.",
-        },
-      ],
-    },
-    footer: {
-      tagline: "Let's Ship Code",
-      desc: "Building at the intersection of crypto and AI. Let's talk.",
-      cta: "View Github",
-    },
-  },
 };
+
+export const TECHNICAL_WORK = [
+  {
+    id: 'openwork', title: 'OpenWork', year: 'Now', role: 'Founder & CEO',
+    url: 'https://openworklabs.com',
+    description: 'We’re building an open-source desktop app for AI agents. Give one a folder of invoices and it’ll hand you back a spreadsheet.',
+  },
+  {
+    id: '0finance', title: '0.finance', year: '2025', role: 'Founder',
+    url: 'https://0.finance',
+    description: 'We built a savings account for businesses that wanted to earn interest on idle cash and keep the keys to their funds.',
+  },
+  {
+    id: 'notecompanion', title: 'Note Companion', year: '2024', role: 'Founder',
+    url: 'https://www.notecompanion.ai/',
+    description: 'I built an Obsidian plugin so I could write a note without deciding where to file it. It organized millions of documents before I sold it.',
+  },
+  {
+    id: 'gnosis', title: 'Gnosis Pay', year: '2023', role: 'Founding engineer',
+    url: 'https://gnosispay.com',
+    description: 'Tap a Visa card to pay for coffee, and the money comes straight from your crypto wallet. I built the dashboard for that card.',
+  },
+  {
+    id: 'request', title: 'Request Network', year: '2018', role: 'Director of Apps',
+    url: 'https://request.network',
+    description: 'I joined as an engineer and went on to lead a team of seven. We built the API that lets businesses send invoices and track payments onchain.',
+  },
+] as const;
 
 export const UI_LABELS = {
   // Navigation & Section Labels
