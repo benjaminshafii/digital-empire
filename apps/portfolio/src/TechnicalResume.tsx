@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BENJAMIN_PROFILE as profile, TECHNICAL_WORK as projects } from './data-raw';
+import { BENJAMIN_PROFILE as profile, SIDE_PROJECTS, TECHNICAL_WORK as projects } from './data-raw';
 import { Portrait } from './Portrait';
 import { Blueprint } from './Blueprint';
 import './technical.css';
@@ -38,6 +38,27 @@ function Orbit() {
 
 const writing = 'https://blog.benjaminshafii.com';
 const github = 'https://github.com/benjaminshafii';
+const differentAI = 'https://github.com/different-ai';
+
+function SideProject({ project }: { project: (typeof SIDE_PROJECTS)[number] }) {
+  const [playing, setPlaying] = useState(false);
+  const preview = `/side-projects/${project.id}`;
+  function play() {
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) setPlaying(true);
+  }
+  const stop = () => setPlaying(false);
+  return (
+    <a className="bs-side-project" href={`${differentAI}/${project.id}`}
+      onMouseEnter={play} onMouseLeave={stop} onFocus={play} onBlur={stop}>
+      <div className="bs-demo">
+        <img src={`${preview}.webp`} loading="lazy" alt="" />
+        {playing && <video src={`${preview}.mp4`} muted playsInline autoPlay aria-hidden="true" onEnded={stop} onError={stop} />}
+      </div>
+      <h3>{project.title} <Arrow /></h3>
+      <p>{project.description}</p>
+    </a>
+  );
+}
 
 export function TechnicalResume() {
   const mail = `mailto:${profile.email}`;
@@ -48,6 +69,7 @@ export function TechnicalResume() {
           <div className="bs-identity"><Orbit /><Clock /></div>
           <nav aria-label="Portfolio">
             <a href="#work">Work</a>
+            <a href="#side-projects">Side projects</a>
             <a href={writing}>Writing <Arrow /></a>
             <a href="#contact">Contact</a>
           </nav>
@@ -94,6 +116,15 @@ export function TechnicalResume() {
           </svg>
           Print résumé
         </button>
+      </section>
+      <section id="side-projects" className="bs-work bs-side" aria-labelledby="bs-side-title">
+        <div className="bs-section-head">
+          <h2 id="bs-side-title">Side projects</h2>
+          <a className="bs-role" href={differentAI}><span>Dec 2026 / </span>Different AI <Arrow /></a>
+        </div>
+        <div className="bs-side-grid">
+          {SIDE_PROJECTS.map(project => <SideProject key={project.id} project={project} />)}
+        </div>
       </section>
       <footer className="bs-footer" id="contact">
         <div className="bs-label"><span />Contact</div>

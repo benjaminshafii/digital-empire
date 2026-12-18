@@ -188,7 +188,7 @@
 }
 .bs-project:first-child .bs-year { color: var(--accent); }
 .bs-project h3 { font-size: clamp(28px, 3.5vw, 64px); letter-spacing: -.06em; line-height: 1.1; margin-bottom: 8px; }
-.bs-project p { color: #bfc4d3; letter-spacing: -.02em; line-height: 1.55; max-width: 43ch; font-size: clamp(16px, 1.2vw, 21px); }
+.bs-project p, .bs-side-project p { color: #bfc4d3; letter-spacing: -.02em; line-height: 1.55; max-width: 43ch; font-size: clamp(16px, 1.2vw, 21px); }
 .bs-blueprint {
   width: min(8vw, 126px);
   color: #6c91fc;
@@ -200,6 +200,25 @@
 .bs-project > svg:last-child { justify-self: end; width: 28px; height: 28px; transition: transform .2s; }
 .bs-project:hover > svg:last-child { transform: translate(3px, -3px); }
 .bs-print { display: flex; align-items: center; gap: 10px; margin-top: 24px; padding: 10px 0; color: var(--muted); font-size: 14px; }
+.bs-side .bs-role { display: inline-flex; align-items: center; gap: 8px; padding-block: 12px; }
+.bs-side .bs-role svg { width: 14px; height: 14px; }
+.bs-side-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 60px); }
+.bs-side-project { min-width: 0; }
+.bs-demo { position: relative; aspect-ratio: 16 / 9; background: #101526; overflow: hidden; border-radius: 8px; }
+.bs-demo img, .bs-demo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bs-demo::after { content: ''; position: absolute; inset: 0; border: var(--rule); border-radius: inherit; }
+.bs-side-project h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 12px;
+  font-size: clamp(26px, 2.5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+.bs-side-project h3 svg { width: .67em; height: .67em; transition: transform .2s; }
+.bs-side-project:is(:hover, :focus-visible) h3 svg { transform: translate(3px, -3px); }
+.bs-side-project:focus-visible { color: var(--accent); }
 .bs-footer { padding: 85px 0 45px; }
 .bs-footer h2 { font-size: min(13vw, 240px); line-height: 1; margin: 30px 0 90px -.05em; letter-spacing: -.08em; }
 .bs-footer h2 a { width: fit-content; }
@@ -230,7 +249,7 @@
   .bs-header { padding: 12px 0; }
   .bs-clock { display: none; }
   .bs-identity > svg { width: 40px; }
-  .bs-header nav { font-size: 13px; gap: clamp(16px, 4.7vw, 36px); }
+  .bs-header nav { font-size: 13px; gap: clamp(12px, 4vw, 36px); }
   .bs-intro { margin-top: clamp(30px, 4svh, 70px); }
   .bs-label { font-size: 10px; }
   .bs-label span { width: 6px; height: 6px; }
@@ -254,12 +273,18 @@
   .bs-blueprint { width: 14vw; }
   .bs-project > svg:last-child { width: 20px; height: 20px; }
   .bs-project p { grid-area: 2/1/3/4; max-width: 58ch; }
+  .bs-side .bs-role { font-size: 10px; gap: 5px; }
+  .bs-side-grid { grid-template-columns: 1fr; gap: 44px; padding-bottom: 24px; }
+  .bs-side-project h3 { margin: 18px 0 9px; font-size: clamp(28px, 7.5vw, 42px); }
+  .bs-side-project p { max-width: 58ch; }
   .bs-footer { padding: 48px 0 32px; }
   .bs-footer h2 { font-size: 16vw; margin: 24px 0 55px; }
   .bs-footer-row { font-size: 13px; flex-wrap: wrap; gap: 15px; }
 }
 @media (max-width: 375px) {
-  .bs-header nav { gap: 14px; font-size: 12px; }
+  .bs-header nav { gap: 3.3vw; font-size: 12px; }
+  .bs-header a { gap: 3px; }
+  .bs-side .bs-role { font-size: 9px; }
   .bs-controls button { padding-inline: 7px; }
   .bs-controls button:last-child { width: 32px; }
 }
@@ -267,6 +292,7 @@
   .bs *, .bs *::before { transition: none !important; }
 }
 @media print {
+  .bs-side { display: none; }
   .bs { --ink: #111; --paper: white; --muted: #333; --accent: #111; --rule: 1px solid #ccc; --gutter: 0; }
   .bs-cover { background: white; display: block; min-height: 0; padding: 0; }
   .bs .bs-header, .bs .bs-stage, .bs .bs-controls, .bs .bs-links, .bs .bs-next, .bs-footer-row a:last-child, .bs-footer h2, .bs .bs-label, .bs .bs-project > svg, .bs .bs-print { display: none; }

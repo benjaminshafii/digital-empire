@@ -11,6 +11,9 @@ The homepage opens directly to the 3D portrait. Existing `/3d` links redirect to
 
 Edit `TECHNICAL_WORK` in `src/data-raw.ts` for 3D projects and `src/TechnicalResume.tsx` for the introduction.
 
+### Side projects
+`SIDE_PROJECTS` in `src/data-raw.ts` lists recent projects in [Different AI](https://github.com/different-ai). Each ID matches its GitHub repo and the files in `public/side-projects/`. Still images load lazily; muted clips play once on hover or keyboard focus unless reduced motion is enabled. Previews are adapted from the [Metal Cinema orrery](https://github.com/different-ai/metal-cinema/blob/3e28c39/examples/orrery.webp), [Trail rewind demo](https://github.com/different-ai/trail/blob/d7d7267/docs/rewind.webp), and [Room config demo](https://github.com/different-ai/room/blob/22d2356/docs/room-config.gif).
+
 ## Tools
 
 ### `decimate.py` - Blender Mesh Decimation

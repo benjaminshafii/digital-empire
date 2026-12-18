@@ -117,6 +117,21 @@ export const TECHNICAL_WORK = [
   },
 ] as const;
 
+export const SIDE_PROJECTS = [
+  {
+    id: 'metal-cinema', title: 'Metal Cinema',
+    description: 'I rendered this miniature solar system on my Mac. Metal Cinema takes a Blender animation straight to MP4 using Apple’s GPU and video encoder.',
+  },
+  {
+    id: 'trail', title: 'Trail',
+    description: 'The best bugs disappear when you try to show someone. Trail keeps the last five minutes of my screen locally so I can replay them for my agent.',
+  },
+  {
+    id: 'room', title: 'Room',
+    description: 'I gave my Mac a rule: keep 100 GB free. When space runs low, Room moves old videos to iCloud and stops when it hits the target.',
+  },
+] as const;
+
 export const UI_LABELS = {
   // Navigation & Section Labels
   navAboutLink: 'About',
